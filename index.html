@@ -166,7 +166,7 @@ footer{text-shadow:0 0 6px #fff,0 0 12px #fff}
 function show(id,push){document.querySelectorAll('.lesson .scr').forEach(function(s){s.classList.toggle('on',s.id==='s-'+id);});if(push!==false){if(id==='home')history.replaceState(null,'',location.pathname+location.search);else history.pushState({id:id},'','#'+id);}window.scrollTo(0,0);}
 addEventListener('popstate',function(){var id=(location.hash||'').slice(1);show(document.getElementById('s-'+id)?id:'home',false);});
 LS.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){show(b.getAttribute('data-go'));return;}if(e.target.closest('.bk')){if(history.state&&history.state.id)history.back();else show('home');}});
-var h0=(location.hash||'').slice(1);if(h0&&document.getElementById('s-'+h0)){history.replaceState(null,'',location.pathname+location.search);show(h0);}})();</script></div><script src="gy-config.js?v=1"></script><script src="gy-auth.js?v=1"></script><script>
+var h0=(location.hash||'').slice(1);if(h0&&document.getElementById('s-'+h0)){history.replaceState(null,'',location.pathname+location.search);show(h0);}})();</script></div><script src="gy-config.js?v=1"></script><script src="gy-auth.js?v=4"></script><script>
 (function(){
 var bar=document.getElementById('mbar'),toastT;
 function toast(t){var el=document.querySelector('.gy-toast');if(!el){el=document.createElement('div');el.className='gy-toast';document.body.appendChild(el);}

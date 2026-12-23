@@ -216,11 +216,40 @@ h2("doc",D.rh.doc,"Đọc câu – chọn nghĩa");
 D.doc.forEach(q=>{const b=qz("Đọc to câu dưới đây (không pinyin), rồi chọn nghĩa đúng.","Quên âm thì bấm vào câu để nghe.");
   const ps=el("div","passage",q.html);ps.onclick=()=>say(q.text);b.appendChild(ps);
   mcq(b,O(q.opts,v=>`<span class="vi">${v}</span>`),()=>{say(q.text);return `Đáp án: <span class="vif">${q.opts[0]}</span>`},"c2")});
+function gyVuot(w,di){
+  var x0=0,y0=0,t0=0,dx=0,st=0,chan=0,nhe=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  w.style.touchAction='pan-y';
+  function dat(x,o,tr){w.style.transition=tr||'none';w.style.transform=x?'translateX('+x+'px)':'';w.style.opacity=o===1?'':o;}
+  w.addEventListener('touchstart',function(e){
+    if(st===3)return;
+    var t=e.touches[0];st=0;dx=0;
+    if(e.touches.length>1||t.clientX<18||t.clientX>innerWidth-18)return;
+    x0=t.clientX;y0=t.clientY;t0=Date.now();st=1;},{passive:true});
+  w.addEventListener('touchmove',function(e){
+    if(st!==1&&st!==2)return;
+    if(e.touches.length>1){st=0;dat(0,1);return;}
+    var t=e.touches[0],y=t.clientY-y0;dx=t.clientX-x0;
+    if(st===1){if(Math.abs(dx)<10&&Math.abs(y)<10)return;if(Math.abs(y)>=Math.abs(dx)){st=0;return;}st=2;}
+    if(e.cancelable)e.preventDefault();
+    dat(dx,Math.max(.35,1-Math.abs(dx)/420));},{passive:false});
+  function xong(huy){
+    if(st!==2){if(st!==3)st=0;return;}
+    chan=Date.now();
+    var a=Math.abs(dx),d=dx<0?1:-1;
+    if(huy||!(a>60||(a>28&&Date.now()-t0<260))){st=0;dat(0,1,'transform .2s,opacity .2s');return;}
+    if(nhe){st=0;dat(0,1);di(d);return;}
+    st=3;dat(-d*Math.max(260,w.offsetWidth*.7),0,'transform .15s ease-in,opacity .15s');
+    setTimeout(function(){di(d);dat(d*90,0);void w.offsetWidth;dat(0,1,'transform .2s ease-out,opacity .2s');st=0;},150);
+  }
+  w.addEventListener('touchend',function(){xong(0);});
+  w.addEventListener('touchcancel',function(){xong(1);});
+  w.addEventListener('click',function(e){if(st===3||Date.now()-chan<350){e.stopPropagation();e.preventDefault();}},true);
+}
 /* ---------- thẻ ghi nhớ ---------- */
 h2("the",D.rh.the,"Thẻ ghi nhớ");
 (()=>{const box=el("div","");box.innerHTML=`<div class="fcbar noprint"><button type="button" class="on" data-o="0">Theo sách</button><button type="button" data-o="1">Trộn thẻ</button></div>
   <button type="button" class="flash"><div class="in"><div class="f"></div><div class="b"></div></div></button>
-  <div class="fcnav noprint"><button type="button" class="sbtn" data-m="-1">← Thẻ trước</button><span class="c"></span><button type="button" class="sbtn" data-m="1">Thẻ sau →</button><button type="button" class="sbtn" data-s>Nghe</button></div>`;
+  <style>.gy-vuot{display:none}@media(hover:none) and (pointer:coarse){.gy-vuot{display:block;text-align:center;font:500 14px/1.6 "Be Vietnam Pro",system-ui,sans-serif;color:#4f5d58;margin:.5em 0 .2em}}@media print{.gy-vuot{display:none!important}}</style><div class="gy-vuot">‹ Vuốt trái, phải để chuyển thẻ ›</div><div class="fcnav noprint"><button type="button" class="sbtn" data-m="-1">← Thẻ trước</button><span class="c"></span><button type="button" class="sbtn" data-m="1">Thẻ sau →</button><button type="button" class="sbtn" data-s>Nghe</button></div>`;
   paper.appendChild(box);
   let order=D.vocab.map((v,i)=>i),i=0;const fl=$(".flash",box);
   const draw=()=>{const v=D.vocab[order[i]];fl.classList.remove("flip");$(".f",fl).innerHTML=`<span class="hz">${v[0]}</span><span class="t">Đọc to trước, rồi bấm để lật</span>`;$(".b",fl).innerHTML=`<span class="hz">${v[0]}</span><span class="p">${v[1]}</span><span class="m">${v[2]}</span>`;$(".c",box).textContent=`${i+1} / ${order.length}`};
@@ -228,6 +257,7 @@ h2("the",D.rh.the,"Thẻ ghi nhớ");
   $$("[data-m]",box).forEach(x=>x.onclick=()=>{i=(i+ +x.dataset.m+order.length)%order.length;draw()});
   $("[data-s]",box).onclick=()=>say(D.vocab[order[i]][0]);
   $$("[data-o]",box).forEach(x=>x.onclick=()=>{$$("[data-o]",box).forEach(y=>y.classList.toggle("on",y===x));order=x.dataset.o==="1"?shuffle(D.vocab.map((v,k)=>k)):D.vocab.map((v,k)=>k);i=0;draw()});
+  gyVuot(fl,d=>{i=(i+d+order.length)%order.length;draw()});
   draw()})();
 paper.appendChild(el("div","note",`Học xong bài này: làm lại những câu chọn sai, đọc to hết thẻ ghi nhớ. Ôn mỗi ngày vài phút sẽ nhớ mặt chữ rất nhanh.`));
 /* ---------- pinyin ---------- */

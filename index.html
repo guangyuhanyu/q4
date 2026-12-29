@@ -298,7 +298,7 @@ function render(s,msg){
   if(s){
     var ls={13:1};(s.lessons||[]).forEach(function(n){if(n>=13&&n<=24)ls[n]=1;});
     var cnt=Object.keys(ls).length;
-    bar.innerHTML='<span class="m-ic">✅</span><span class="m-txt">Xin chào <b>'+esc(s.name)+'</b></span><button class="m-out" type="button" id="m-out">Đổi mã</button>';
+    bar.innerHTML='<span class="m-ic">✅</span><span class="m-txt"><span class="gyXemO"></span></span><button class="m-out" type="button" id="m-out">Đổi mã</button>';
     document.getElementById('m-out').onclick=function(){GY.logout();render(null);apply(null);};
   }else{
     bar.innerHTML='<span class="m-ic">🔒</span><span class="m-txt">Bài 13 học thử miễn phí. Nhập <b>mã học viên</b> để mở các bài khác.</span>'+
@@ -361,4 +361,4 @@ function set(on){document.body.classList.toggle('nopy',!on);b.classList.toggle('
 var on=true;try{on=localStorage.getItem('gy-pinyin')!=='0';}catch(e){}set(on);
 b.addEventListener('click',function(){set(document.body.classList.contains('nopy'));});})();</script><script>(function(){var s=['.gy-trai','#man-chinh','.lesson #s-home','main.box #s-home'];
 function f(){s.forEach(function(q){var e=document.querySelector(q);if(!e)return;e.classList.remove('gy-stkoff');if(e.offsetHeight>window.innerHeight-30)e.classList.add('gy-stkoff');});}
-addEventListener('resize',f);addEventListener('load',f);setTimeout(f,300);f();})();</script><script src="https://guangyuhanyu.github.io/tai-nguyen/js/gy-chan-trang.js?v=6" defer></script></body></html>
+addEventListener('resize',f);addEventListener('load',f);setTimeout(f,300);f();})();</script><script src="https://guangyuhanyu.github.io/tai-nguyen/js/gy-chan-trang.js?v=7" defer></script></body></html>
